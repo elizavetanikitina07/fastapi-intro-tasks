@@ -2,6 +2,10 @@ from fastapi import FastAPI, Cookie
 
 app = FastAPI()
 
-# BEGIN (write your solution here)
-
+# BEGIN
+@app.get("/language")
+def get_language(language: str | None = Cookie(default=None)):
+    if language is None:
+        return {"message": "Language not set"}
+    return {"language": language}
 # END
